@@ -1,6 +1,6 @@
 # 研究数字员工：设计说明
 
-代码仓库：{{REPO_URL}}
+代码仓库：[https://github.com/LiuWillow2/digital-employee](https://github.com/LiuWillow2/digital-employee)
 详细设计：[DESIGN.md](DESIGN.md)（约 1900 行）；运行方式：[README.md](README.md)
 
 **实现了什么。**给研究数字员工一个研究问题，它会：

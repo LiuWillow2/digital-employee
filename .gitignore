@@ -8,4 +8,5 @@ __pycache__/
 .hypothesis/
 *.pdf
 *.docx
+DESIGN_NOTE.pdf
 .DS_Store
