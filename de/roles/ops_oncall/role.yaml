@@ -1,0 +1,28 @@
+# Contract-test role (DESIGN §13.4): chosen to differ from the researcher on every dimension that matters
+# (event trigger, external side effects, approval, environment-verifiable acceptance) — and it must run
+# without any change to the runtime or platform code.
+id: ops_oncall
+name: 运维值班（契约测试岗位，模拟环境）
+description: 收到告警后诊断、申请审批执行修复、用环境探测验收、写事件记录
+phases: [work, verify, revise, wrapup]
+work_modes:
+  diagnose:  {tools: [get_metrics, get_logs, read_file], prompt: modes/diagnose.md}
+  remediate: {prompt: modes/remediate.md}
+  initial: diagnose
+tools: [get_metrics, get_logs, restart_service, post_incident_note, write_file, read_file]
+control_tools: [ask_human, switch_mode, resolve_issue, finish, wait_for, report_progress, update_plan]
+acceptance:
+  confirm: auto
+  human_acceptance: off
+  fixed_criteria:
+    - {id: C1, text: "告警已消除且健康检查连续 3 次通过", check: env_probe, source: role}
+deliverable: {path: incident.md, required_sections: ["现象", "处置", "结果"]}
+review: {enabled: false, max_rounds: 2}
+escalation: {allow_ask_human: true, stalled: {start_level: 1, check_within_steps: 3}}
+monitor: {every_n_steps: 4}
+budgets: {max_steps: 30, max_cost_usd: 1, max_active_minutes: 15}
+finalize_reserve: 0.2
+trigger: {kind: event, source: alert_webhook, goal_template: "处理告警：{service} {alert}"}
+permissions: [ops.read, ops.restart, ops.write, workspace.write]
+approval_required_tools: [restart_service]
+memory_scopes: [task]

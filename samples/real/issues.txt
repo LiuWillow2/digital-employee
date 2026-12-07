@@ -1,0 +1,4 @@
+I1 [blocker/validator] 「总表」中的段落没有引用：表中所有格子都有公开资料支撑。Claude Code 内部的规划和上下文压缩算法未找到公开资料，见"局限性"。…
+     → opened 
+I2 [major/validator] 引用的来源 ['S2', 'S3'] 没有任何笔记（可能只看了标题）
+     → opened 

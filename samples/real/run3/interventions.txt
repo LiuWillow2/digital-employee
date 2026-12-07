@@ -1,0 +1,6 @@
+ICMVFKW L1 stalled → inject_hint  期望：{'within_steps': 5, 'metric': 'notes', 'min_delta': 1}  结果：effective {'notes': 7}
+     自上次评估以来没有新笔记，覆盖率仍为 0%（空格 9）
+IB47791 L2 at_risk → force:switch_mode  期望：{'within_steps': 3, 'metric': 'notes', 'min_delta': 1}  结果：ineffective {'notes': 0}
+     工作预算已用 82%
+I5YKVME L3 at_risk → ask_human  期望：{'within_steps': 3, 'metric': 'notes', 'min_delta': 1}  结果：ineffective {'notes': 0}
+     上一级干预（L2）无效

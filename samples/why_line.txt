@@ -1,0 +1,27 @@
+第 22 行：**Beta**：Beta 的任务规划：Beta Agent 使用分层规划，先由规划器拆解子目标，再由执行器调用工具完成，这是它的任务规划核 [S3]。Beta 的任务规划：Beta Agent 使用分层规划，先由规划器拆解子目标，再由执行器调用工具完成，这是它的任务规划核 [S3]；Beta 的工具使用：Beta Agent 的工具使用基于统一的工具协议，所有外部能力都以插件形式接入。 [S3]。Beta 的上下文管理：Beta Agent 的上下文管理采用检索增强：历史对话与代码片段写入向量索引，每步按相关性取回。 [S2]。
+└─ artifact.written report.md v3
+  └─ tool.invoked write_file({"path": "report.md", "content": "# 调研报告：对比 Alpha、Beta、Gamma 三款 Coding Agent 在任务) 第38步
+    └─ llm.responded 第38步 模型理由：「逐条修订报告。」
+      └─ llm.requested 第38步 当时上下文：plan v2, notes=['N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'N8'], steps=[1, 37]
+
+引用 S3：
+支撑笔记 N5（subagent:t_01m976npxen4xxzp）：引用原文「Beta Agent 使用分层规划，先由规划器拆解子目标，再由执行器调用工具完成，这是它的任务规划核心。」
+└─ subagent.finished 子任务 t_01m976npxen4xxzp（笔记内联）
+  └─ note.created N1 ← S3：Beta 的任务规划：Beta Agent 使用分层规划，先由规划器拆解子目标，再由执行器调用工具完成，这是它的任务规划核
+    └─ tool.invoked save_note({"source_id": "S3", "claims": ["Beta 的任务规划：Beta Agent 使用分层规划，先由规划器拆解子目标，再由执行器调用工) 第1步
+      └─ llm.responded 第1步 模型理由：「精读 S3，记录 2 条笔记。」
+        └─ llm.requested 第1步 当时上下文：plan v0, notes=[], steps=[]
+支撑笔记 N6（subagent:t_01m976npxen4xxzp）：引用原文「Beta Agent 的工具使用基于统一的工具协议，所有外部能力都以插件形式接入。」
+└─ subagent.finished 子任务 t_01m976npxen4xxzp（笔记内联）
+  └─ note.created N1 ← S3：Beta 的任务规划：Beta Agent 使用分层规划，先由规划器拆解子目标，再由执行器调用工具完成，这是它的任务规划核
+    └─ tool.invoked save_note({"source_id": "S3", "claims": ["Beta 的任务规划：Beta Agent 使用分层规划，先由规划器拆解子目标，再由执行器调用工) 第1步
+      └─ llm.responded 第1步 模型理由：「精读 S3，记录 2 条笔记。」
+        └─ llm.requested 第1步 当时上下文：plan v0, notes=[], steps=[]
+
+引用 S2：
+支撑笔记 N4（subagent:t_01m976npxc7djtey）：引用原文「Beta Agent 的上下文管理采用检索增强：历史对话与代码片段写入向量索引，每步按相关性取回。」
+└─ subagent.finished 子任务 t_01m976npxc7djtey（笔记内联）
+  └─ note.created N1 ← S2：Beta 的上下文管理：Beta Agent 的上下文管理采用检索增强：历史对话与代码片段写入向量索引，每步按相关性取回。
+    └─ tool.invoked save_note({"source_id": "S2", "claims": ["Beta 的上下文管理：Beta Agent 的上下文管理采用检索增强：历史对话与代码片段写入向) 第1步
+      └─ llm.responded 第1步 模型理由：「精读 S2，记录 1 条笔记。」
+        └─ llm.requested 第1步 当时上下文：plan v0, notes=[], steps=[]

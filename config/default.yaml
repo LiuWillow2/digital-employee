@@ -1,0 +1,55 @@
+# Platform configuration (DESIGN §11, §16). Override with DE_CONFIG=path or env vars noted below.
+data_dir: data                  # DE_DATA_DIR
+
+llm:
+  provider: auto                # auto | anthropic | mock | replay   (DE_LLM_PROVIDER)
+  record: false                 # write every response to data/recordings.jsonl
+  tiers:
+    main: claude-sonnet-5-5
+    light: claude-haiku-5-5
+    critic: claude-opus-5-5
+  fallbacks:
+    claude-sonnet-5-5: [claude-opus-5-5]
+    claude-opus-5-5: [claude-sonnet-5-5]
+    claude-haiku-5-5: [claude-sonnet-5-5]
+  max_retries: 6
+  backoff_base_s: 1.0
+  backoff_cap_s: 60
+  request_timeout_s: 300
+  breaker_failures: 5
+  breaker_cooldown_s: 60
+  max_concurrency: 8
+  price_per_mtok:               # USD per million tokens (input, output) — illustrative
+    claude-sonnet-5-5: [3.0, 15.0]
+    claude-haiku-5-5: [1.0, 5.0]
+    claude-opus-5-5: [15.0, 75.0]
+    mock: [0.0, 0.0]
+
+web:
+  search_providers: [tavily, brave, duckduckgo]   # first available wins; DE_WEB=mock:<dir> for offline
+  user_agent: "de-research-bot/0.1"
+  fetch_timeout_s: 30
+  max_bytes: 15000000
+
+lease:
+  ttl_s: 60
+  renew_every_s: 10
+  safety_margin_s: 15
+
+scheduler:
+  concurrency: 4
+  poll_s: 0.5
+  step_timeout_s: 600
+  stuck_after_s: 900            # heartbeat_seq not advancing + op over its expected duration
+  max_infra_suspend_s: 86400
+  infra_probe_every_s: 30
+  wake_batch: 5
+  max_pause_s: 604800
+  shutdown_grace_s: 25
+  rotate_after_tasks: 50
+
+crash_guard:
+  max_crashes_without_progress: 3
+  same_fingerprint: 2
+
+snapshot_every: 200

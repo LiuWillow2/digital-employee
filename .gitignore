@@ -1,0 +1,11 @@
+.venv/
+data/
+data_*/
+data_real_run.log
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+*.pdf
+*.docx
+.DS_Store

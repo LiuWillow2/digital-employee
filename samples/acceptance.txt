@@ -1,0 +1,49 @@
+v1 (初始生成; confirmed_by=None)
+   C1 [llm/goal] 明确列出调研对象（Alpha、Beta、Gamma）及选择理由
+   C2 [structure/goal] 包含一张横向对比表
+   C3 [citation/role] 每个事实性论断有引用，且引用支持该论断
+   C4 [matrix/role] 调研对象 × 维度的覆盖矩阵中每一格都有结论，或明确标注“未找到公开资料”并说明已尝试的检索
+   C5 [llm/role] 开源对象的关键机制至少有一处引用源码或官方文档
+   C6 [llm/role] 标注信息时效与不确定性
+v2 (委托人修改意见; confirmed_by=human:cli)
+   C1 [llm/goal] 明确列出调研对象（Alpha、Beta、Gamma、Delta）及选择理由
+   C2 [structure/goal] 包含一张横向对比表
+   C3 [llm/goal] 明确列出调研对象（Alpha、Beta、Gamma）及选择理由
+   C4 [citation/role] 每个事实性论断有引用，且引用支持该论断
+   C5 [matrix/role] 调研对象 × 维度的覆盖矩阵中每一格都有结论，或明确标注“未找到公开资料”并说明已尝试的检索
+   C6 [llm/role] 开源对象的关键机制至少有一处引用源码或官方文档
+   C7 [llm/role] 标注信息时效与不确定性
+   第33步 判定 C2: pass — 找到 Markdown 表格
+   第33步 判定 C4: pass — 抽查 5 处引用，不支持 0，引用来源无笔记 0（比例 0%，阈值 10%）
+   第33步 判定 C5: fail — 仍有空格：['Delta×上下文管理']
+   第33步 判定 C1: pass — mock
+   第33步 判定 C3: pass — mock
+   第33步 判定 C6: pass — mock
+   第33步 判定 C7: pass — mock
+   第37步 判定 C2: pass — 找到 Markdown 表格
+   第37步 判定 C4: pass — 抽查 7 处引用，不支持 0，引用来源无笔记 0（比例 0%，阈值 10%）
+   第37步 判定 C5: pass — 12 格全部有结论或说明
+   第37步 判定 C1: pass — mock
+   第37步 判定 C3: pass — mock
+   第37步 判定 C6: pass — mock
+   第37步 判定 C7: pass — mock
+   第40步 判定 C2: pass — 找到 Markdown 表格
+   第40步 判定 C4: pass — 抽查 8 处引用，不支持 0，引用来源无笔记 0（比例 0%，阈值 10%）
+   第40步 判定 C5: pass — 12 格全部有结论或说明
+   第40步 判定 C1: pass — mock
+   第40步 判定 C3: pass — mock
+   第40步 判定 C6: pass — mock
+   第40步 判定 C7: pass — mock
+覆盖矩阵：
+   Alpha × 任务规划: covered ['N1']
+   Alpha × 工具使用: covered ['N2']
+   Alpha × 上下文管理: covered ['N3']
+   Beta × 任务规划: covered ['N5']
+   Beta × 工具使用: covered ['N5', 'N6']
+   Beta × 上下文管理: covered ['N4']
+   Gamma × 任务规划: covered ['N7']
+   Gamma × 工具使用: covered ['N8']
+   Gamma × 上下文管理: not_found ['Gamma 上下文管理']
+   Delta × 任务规划: not_found ['Delta 任务规划']
+   Delta × 工具使用: not_found ['Delta 工具使用']
+   Delta × 上下文管理: not_found ['Delta 上下文管理']

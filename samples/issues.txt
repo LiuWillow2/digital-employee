@@ -1,0 +1,16 @@
+I1 [blocker/validator] 「对比分析」中的段落没有引用：**Alpha** 在三个维度上整体设计较为成熟，各机制之间配合紧密，适合需要长时间自主运行的复杂工程任务场景。…
+     → opened 
+     → addressed 已修改：「对比分析」中的段落没有引用：**Alpha** 在三个维度上整体设计较为成熟，
+     → verified 检查通过
+I2 [blocker/acceptance] 验收条目 C5 未通过：调研对象 × 维度的覆盖矩阵中每一格都有结论，或明确标注“未找到公开资料”并说明已尝试的检索（仍有空格：['Delta×上下文管理']）
+     → opened 
+     → addressed 已修改：验收条目 C5 未通过：调研对象 × 维度的覆盖矩阵中每一格都有结论，或明确标注
+     → verified 检查通过
+I3 [blocker/human] 上下文管理部分太浅
+     → opened 
+     → addressed 已修改：上下文管理部分太浅
+     → verified mock: change addresses the issue
+I4 [blocker/human] 需要说明信息时效
+     → opened 
+     → addressed 已修改：需要说明信息时效
+     → verified mock: change addresses the issue

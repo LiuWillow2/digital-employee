@@ -1,0 +1,74 @@
+id: researcher
+name: 研究员
+description: 针对研究问题自主检索、阅读、分析，产出有依据的 Markdown 研究报告
+prompt: prompt.md
+methodology: methodology.md
+rubric: rubric.md
+models: {}                      # tier overrides, e.g. {main: claude-opus-5-5}
+
+phases: [scope, work, verify, revise, wrapup]
+work_modes:
+  explore: {prompt: modes/explore.md}
+  write:   {tools_deprioritized: [web_search, paper_search, fetch_url], prompt: modes/write.md}
+  initial: explore
+
+tools:                          # domain tools (platform library + this role's plugin)
+  - web_search
+  - fetch_url
+  - repo_info
+  - repo_tree
+  - repo_read
+  - repo_grep
+  - paper_search
+  - read_source
+  - search_source
+  - search_corpus
+  - save_note
+  - get_notes
+  - write_file
+  - read_file
+  - update_coverage             # provided by plugins.py
+control_tools: [update_plan, ask_human, report_progress, delegate_read, wait_children,
+                switch_mode, resolve_issue, finish]
+subagents: [reader]
+
+acceptance:
+  confirm: ask                  # ask | auto
+  confirm_timeout_minutes: 10
+  human_acceptance: optional    # off | optional | required
+  acceptance_timeout_hours: 72
+  matrix: true                  # use the runtime's generic acceptance matrix as the coverage matrix
+  role_criteria:
+    - {text: "每个事实性论断有引用，且引用支持该论断", check: citation}
+    - {text: "调研对象 × 维度的覆盖矩阵中每一格都有结论，或明确标注“未找到公开资料”并说明已尝试的检索", check: matrix}
+    - {text: "开源对象的关键机制至少有一处引用源码或官方文档", check: llm}
+    - {text: "标注信息时效与不确定性", check: llm}
+deliverable:
+  path: report.md
+  required_sections: ["摘要", "调研对象与方法", "对比分析", "结论", "局限性"]
+  citation_exempt_sections: ["摘要", "调研对象与方法", "局限性", "参考文献", "结论"]
+review:
+  enabled: true
+  max_rounds: 2
+  max_human_rounds: 3
+  unsupported_citation_threshold: 0.1
+escalation:
+  stalled:     {start_level: 1, check_within_steps: 5}
+  drifting:    {start_level: 1, check_within_steps: 5}
+  low_quality: {start_level: 1, check_within_steps: 8}
+  at_risk:     {start_level: 2, check_within_steps: 3}
+  allow_ask_human: true
+  ask_timeout_minutes: 30
+monitor: {every_n_steps: 5}
+context_policy:
+  recent_steps_tokens: 20000
+  working_memory_tokens: 8000
+  compaction_trigger_tokens: 24000
+  recent_steps_min: 4
+budgets: {max_steps: 150, max_cost_usd: 8, max_active_minutes: 90}
+finalize_reserve: 0.15
+trigger: {kind: manual}
+permissions: [network.read, workspace.write]
+approval_required_tools: []
+memory_scopes: [task, principal, role]
+child_timeout_minutes: 10

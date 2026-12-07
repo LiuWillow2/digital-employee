@@ -1,0 +1,3 @@
+light   claude-haiku-5-5       calls=6    in=16940    out=16664   $0.1003
+main    claude-sonnet-5-5      calls=41   in=739135   out=50183   $2.9701
+总计（含子任务）: $2.8817  steps=39 active=443.1s

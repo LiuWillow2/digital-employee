@@ -1,0 +1,32 @@
+v1 (初始生成; confirmed_by=None)
+   C1 [structure/deliverable] 报告保存在 report.md，且包含必需章节：摘要、调研对象与方法、对比分析、结论、局限性，各章节有实质内容而非仅有标题。
+   C2 [llm/goal] “调研对象与方法”明确列出 Claude Code、Aider、OpenHands 三个对象，说明各自的版本或调研时间点、资料来源类型（官方文档、源码仓库、论文或博客等）以及检索与比较方法。
+   C3 [matrix/goal] “对比分析”部分有一个对象×维度的对比表格，行为 Claude Code、Aider、OpenHands，列为任务规划、工具使用、上下文管理，每个单元格都有具体结论，或明确标注“未找到公开资料”并说明已尝试的检索。
+   C4 [llm/goal] 任务规划维度：分别说明三款工具如何分解和组织任务（如 Claude Code 的 plan 模式/todo/子 agent，Aider 的 architect/editor 双模型或无显式规划，OpenHands 的 agent loop/事件流/多 agent 委派等），并指出架构层面的差异及其原因，而不只是罗列功能。
+   C5 [llm/goal] 工具使用维度：分别说明三款工具的工具集合与调用机制（如函数调用或文本格式的编辑协议、shell 执行、沙箱或运行时隔离、MCP 或扩展机制、权限控制），并比较编辑代码的方式和执行环境的架构差异。
+   C6 [llm/goal] 上下文管理维度：分别说明三款工具如何构建、压缩和裁剪上下文（如 Aider 的 repo map，Claude Code 的 CLAUDE.md、自动压缩与子 agent 隔离上下文，OpenHands 的事件流与 condenser 等），并比较其差异和权衡。
+   C7 [llm/goal] 对比分析不止于单对象描述，每个维度都有跨三个对象的横向比较，并提炼出架构设计取向的差异及其权衡（如自治程度、可控性、成本、适用场景）。
+   C8 [citation/goal] 对 Aider 与 OpenHands 这两个开源对象，其关键机制至少有引用源码仓库（文件或模块级）或官方文档；对闭源或部分闭源的 Claude Code，明确说明依据是官方文档或公开资料，而不是源码，并注明不确定之处。
+   C9 [llm/goal] 结论部分直接回答三款工具在三个维度上的核心架构差异，且结论与对比分析的证据一致，不引入正文未论证的新论断。
+   C10 [llm/goal] “局限性”部分说明资料时效（版本迭代快）、Claude Code 非开源导致的推断风险、以及未覆盖范围，并区分有证据支持的事实与调研者的推断。
+   C11 [citation/deliverable] 参考文献列出所有被引用来源（含 URL 或可定位信息），正文引用均能在参考文献中找到对应条目。
+   C12 [citation/role] 每个事实性论断有引用，且引用支持该论断
+   C13 [matrix/role] 调研对象 × 维度的覆盖矩阵中每一格都有结论，或明确标注“未找到公开资料”并说明已尝试的检索
+   C14 [llm/role] 开源对象的关键机制至少有一处引用源码或官方文档
+   C15 [llm/role] 标注信息时效与不确定性
+   第38步 判定 C1: pass — 必需章节齐全
+   第38步 判定 C3: pass — 9 格全部有结论或说明
+   第38步 判定 C8: pass — 抽查 20 处引用，不支持 2，引用来源无笔记 0（比例 10%，阈值 10%）
+   第38步 判定 C11: pass — 抽查 20 处引用，不支持 2，引用来源无笔记 0（比例 10%，阈值 10%）
+   第38步 判定 C12: pass — 抽查 20 处引用，不支持 2，引用来源无笔记 0（比例 10%，阈值 10%）
+   第38步 判定 C13: pass — 9 格全部有结论或说明
+覆盖矩阵：
+   Claude Code × 任务规划: covered ['N8', 'N17']
+   Claude Code × 工具使用: covered ['N18', 'N3']
+   Claude Code × 上下文管理: covered ['N1', 'N2', 'N13']
+   Aider × 任务规划: covered ['N4', 'N5']
+   Aider × 工具使用: covered ['N9', 'N16']
+   Aider × 上下文管理: covered ['N6', 'N20', 'N11']
+   OpenHands × 任务规划: covered ['N19', 'N12']
+   OpenHands × 工具使用: covered ['N15', 'N12']
+   OpenHands × 上下文管理: covered ['N7', 'N10']

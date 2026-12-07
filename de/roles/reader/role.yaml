@@ -1,0 +1,14 @@
+id: reader
+name: 精读员（子 Agent）
+description: 精读父任务交给的来源，只输出经过原文校验的结构化笔记
+models: {main: claude-haiku-5-5}   # reading is high-volume, low-difficulty: light model
+phases: [work, wrapup]
+tools: [read_source, search_source, save_note, get_notes]
+control_tools: [finish]
+acceptance: {human_acceptance: off, confirm: auto}
+deliverable: {path: "", required_sections: []}
+review: {enabled: false}
+monitor: {every_n_steps: 100}
+budgets: {max_steps: 20, max_cost_usd: 1, max_active_minutes: 10}
+permissions: [workspace.write]      # no network permission (§11.5 least privilege)
+memory_scopes: [task]
